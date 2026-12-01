@@ -13,6 +13,7 @@
 \usepackage{wasysym}
 \usepackage[dvipsnames]{xcolor}
 \usepackage[onelanguage,french,ruled,nosemicolon]{algorithm2e}
+\usepackage[makeroom]{cancel}
 
 \hypersetup{
 	colorlinks=false
@@ -3588,8 +3589,8 @@
 			\node () at (2.6,1) {$\ZZ\left[ \frac{1+\sqrt{-19}}{2} \right]$};
 			\draw (.7,.5) ellipse (3.5 and 2);
 			\node () at (0,3) {Factorisation unique};
-			\node () at (2.5,2.8) {$\ZZ[x]$};
-			\node () at (3.5,2.3) {$\Bbbk[x,y]$};
+			\node () at (2.7,3) {$\ZZ[x]$};
+			\node () at (3.7,2.3) {$\Bbbk[x,y]$};
 			\draw (1.2,1.1) ellipse (4.5 and 3);
 			\node () at (0,4.5) {Anneaux int\`egres};
 			\node () at (3.6,4.2) {$\ZZ[\sqrt{-5}]$};
@@ -3601,7 +3602,7 @@
 	Le but de cette section est d'obtenir que les anneaux principaux sont factoriels. Ensuite, on veut obtenir que les anneaux de polyn\^ome \`a coefficients dans un anneau factoriel sont factoriels.
 
 	\begin{dfn}
-		Un anneau int\`egre ets dit \^etre \emph{factoriel} si $\forall a\in A_*\setminus\mathcal{U}(A)$
+		Un anneau int\`egre est dit \^etre \emph{factoriel} si $\forall a\in A_*\setminus\mathcal{U}(A)$
 		\begin{enumerate}
 			\item $\exists p_1,\dots,p_m$ irr\'eductibles t.q. $a=\prod_{j=1}^{m}p_j$.
 			\item La factorisation est unique \`a associ\'es et ordre pr\`es.
@@ -3615,4 +3616,170 @@
 		\[ 9 = 3\times3 = (2+i\sqrt{5}) (2-i\sqrt{5}) \]
 		$9$ se d\'ecompose comme produit d'irr\'eductibles de deux mani\`ere \emph{essentiellement distinctes}.
 	\end{rmq}
+
+	\begin{lem}
+		Soit $A$ un anneau factoriel. Soit $a\in A$. Alors, $a$ est irr\'eductible si, et seulement si, $a$ est premier.
+		\begin{proof}
+			\begin{itemize}
+				\item[$\Leftarrow$] Vrai pour tous les anneaux.
+				\item[$\Rightarrow$] Soit $p\in A$ irr\'eductible et $p\mid ab$. Alors, $ab=pc$. \'Ecrivons
+				\[ ab = \underbrace{\left( \prod_{i=1}^{l}p_i \right)}_{a} \, \underbrace{\left( \prod_{j=1}^{m}q_j \right)}_{b} = p\underbrace{\left( \prod_{i=1}^{t}r_i \right)}_{c} \]
+
+				L'unicit\'e de la d\'ecomposition de $ab$ donne $\exists i\in\{1,\dots,l\}$ t.q. $p\sim p_i$ ou $\exists j\in\{1,\dots,m\}$ t.q. $p\sim q_j$.
+
+				Dans le premier cas, $p\mid a$. Dans le second $p\mid b$.
+
+				C'est-\`a-dire, $p$ est premier.
+			\end{itemize}
+		\end{proof}
+	\end{lem}
+
+	\begin{lem}
+		Soit $A$ un anneau principal. Alors, toute suite croissante d'id\'eaux propres
+		\[ I_0\subseteq I_1\subseteq\cdots\subseteq I_r\subseteq I_{r+1}\subseteq\cdots \]
+		est \'eventuellement stationnaire.
+
+		C'est-\`a-dire, $\exists m$ t.q. $I_m=I_{m+1}=\cdots=I_{m+j}$ $\forall j\in\NN$.
+		\begin{proof}
+			Posons $I=\bigcup\limits_{j=0}^{\infty}I_j$ qui est un id\'eal propre de $A$. Alors, $\exists a\in A$ t.q. $I=\langle a\rangle$. Donc, $a\in I$. Ainsi, $\exists m$ t.q. $a\in I_m$.
+
+			Alors, $I=\langle a\rangle\subseteq I_m\subseteq I_{m+1}\subseteq\cdots\subseteq I$.
+		\end{proof}
+	\end{lem}
+
+	\begin{lem}
+		Soit $A$ un anneau principal. Soit $a\in A_*\setminus\mathcal{U}(A)$. Alors, $\exists p\in A$ premier t.q. $p\mid a$.
+		\begin{proof}
+			Soit $I=\langle a\rangle$. Alors, il existe un id\'eal $J$ maximal qui contient $I$\footnote{Cela suit du lemme de Zorn: Dans un ensemble ordonn\'e ``inductif'', il existe des \'el\'ements maximaux.}\footnote{Un ensemble est dit \emph{inductif} si toute cha\^ine admet une borne sup\'erieure}. En particulier, $\exists x\in A$ t.q. $J=\langle x\rangle$. Alors, $I\subseteq J$, ce qui donne $x\mid a$. Il suffit de voir que $x$ est premier, ce qui suit de la maximalit\'e de $J$.
+		\end{proof}
+	\end{lem}
+
+	\begin{thm}
+		Tout anneau principal est factoriel.
+		\begin{proof}
+			Soit $a\in A_*\setminus\mathcal{U}(A)$. On veut le factoriser.
+
+			$\exists p_1$ premier (irr\'eductible) t.q. $p_1\mid a$. $a=p_1a_1$.
+			\begin{itemize}
+				\item Si $a_1\in\mathcal{U}(A)$, alors, $a=p_1a_1$ est la factorisation d\'esir\'ee;
+				\item Si $a_1\notin\mathcal{U}(A)$, alors $\exists p_2$ premier t.q. $p_2\mid a_1$. $a_1=p_2a_2$. $a=a_1p_1=a_2p_1p_2$.
+			\end{itemize}
+
+			On a $\langle a\rangle\subseteq\langle a_1\rangle\subseteq\langle a_2\rangle\subseteq\cdots$. La cha\^ine devient stationnaire \'eventuellement, de sorte que le processus s'arr\^ete. Ceci fourni une factorisation.
+			\[ a=up_1\cdots p_t \]
+			avec $u\in\mathcal{U}(A)$ et $p_i$ premiers.
+
+			Supposons que $up_1\cdots p_t=vq_1\cdots q_r$, avec $v\in\mathcal{U}(A)$ et $q_j$ premiers.
+
+			$p_1$ premier divise un des $q_1,\dots,q_r$ qui sont eux aussi premiers. Alors, $p_1$ est associ\'e \`a un des $q_j$. Sans perte de g\'en\'eralit\'e, supposons $p_1=u_1q_1$, avec $u_1\in\mathcal{U}(A)$.
+			\begin{align*}
+				u\cancel{p_1}\cdots p_t&= v(u_1\cancel{p_1})q_2\cdots q_r\\
+				up_2\cdots p_t&= (vu_1)q_2\cdots q_r
+			\end{align*}
+		\end{proof}
+	\end{thm}
+
+	\begin{coro}
+		Soit $A$ un anneau factoriel. Alors, deux \'el\'ements $a$ et $b$ poss\`edent des $\ppcm$ et $\pgcd$.
+		\begin{proof}
+			Si $a=u\prod_{j=1}^{t}p_j^{\alpha_i}$ et $b=v\prod_{j=1}^{t}p_j^{\beta_j}$ (quitte \`a prendre certains $\alpha_j$ ou $\beta_j$ nuls).
+
+			On pose
+			\begin{itemize}
+				\item $\gamma_i=\min\{\alpha_i,\beta_i\}$ et $d=\prod_{j=1}^{t}p_j^{\gamma_j}$ est $\pgcd$;
+				\item $\delta_i=\max\{\alpha_i,\beta_i\}$ et $e=\prod_{j=1}^{t}p_j^{\delta_j}$ est $\ppcm$.
+			\end{itemize}
+		\end{proof}
+	\end{coro}
+
+	\begin{rmq}
+		Peut-on construire des anneaux factoriels qui ne sont pas principaux?
+
+		Un exemple connu est $\ZZ[x]$.
+		\begin{itemize}
+			\item $\ZZ[x]$ n'est pas principal: $I=\langle 2,x\rangle$ n'est pas de la forme $\langle p\rangle$.
+			\item $\ZZ[x]$ est factoriel: $p$ factorisable dans $\ZZ[x]$ $\leftrightarrow$ $p$ factorisable dans $\QQ[x]$, qui est principal donc factoriel.
+		\end{itemize}
+	\end{rmq}
+
+	Pour la suite de cette section, consid\'erons $A$ un anneau factoriel et $\Bbbk=Q(A)$ son corps de fractions.
+
+	\begin{dfn}
+		Un polyn\^ome $f=\sum_{j=0}^{d}a_jx^j\in A[x]$ est \emph{primitif} si $\pgcd(a_0,\dots,a_d)=1$.
+	\end{dfn}
+
+	\begin{lem}
+		Le produit de deux polyn\^ome primitifs est primitif.
+	\end{lem}
+
+	\begin{rmq}
+		Nous avons d\'ej\`a fait:
+
+		$f=gh$ dans $\ZZ[x]$. $p\in\ZZ$ premier qui divise tous les coefficients de $f$ implique $p$ divise tous les coefficient de $g$ ou tous ceux de $h$. Il s'agit du lemme 13.6.3.\footnote{Assem, I. et Leduc, P.-Y. (2009). \textit{Cours d'algèbre}. Presses Internationales Polytechnique.}
+	\end{rmq}
+
+	\begin{lem}
+		Soit $f\in\Bbbk[x]$. Alors,
+		\begin{enumerate}
+			\item $\exists c\in\Bbbk$ et $f'\in A[x]$ primitif t.q. $f=cf'$;
+			\item Si $cf'=c_0f'_0$ avec $c,c_0\in\Bbbk$ et $f',f'_0$ primitifs, alors $\exists u\in\mathcal{U}(A)$ t.q. $c=uc_0$ et $f'=u^{-1}f'_0$.
+		\end{enumerate}
+
+		\begin{subproof}[Id\'ee de la d\'emonstration]
+			\begin{enumerate}
+				\item Soit $f=\sum_{j=0}^{d}\frac{a_j}{b_j}x^j\in\Bbbk[x]$ ($a_j,b_j\in A$).
+
+				On pose $c=\frac{1}{\prod_{j=0}^{d}b_j}\in\Bbbk$.
+				\begin{align*}
+					f&= cf'\\
+					&= \frac{1}{\prod_{j=0}^{d}b_j}\sum_{i=0}^{d}\left(\prod_{j=0}^{d}b_j\right)\frac{a_i}{b_i}x^i\\
+					&= \underbrace{\frac{1}{\prod_{j=0}^{d}b_j}}_{c} \underbrace{\sum_{i=0}^{d}\left(\prod_{j\neq i}b_j\right)a_ix^i}_{f'}
+				\end{align*}
+
+				Si $f'$n'est pas primitif, soit $m=\pgcd(\text{ses coefficients})$ et $f''$ t.q. $f'=mf''$. En particulier, $f''$ est primitif et $f=cf'=cmf''$.
+				\item Supposons que $c_1f_1'=c_2f_2'$, avec $f_1',f_2'$ primitifs. Alors, $f_1'=c_1^{-1}c_2f_2'$ dans $\Bbbk[x]$. $c_1^{-1}c_2=\frac{a}{b}$, dans $\Bbbk$, est une fraction r\'eduite. Donc, $bc_2=ac_1$. Alors, $ac_1f_2'=bc_2f_2'=bc_1f_1'$. Or, $A$ est int\`egre, d'o\`u $af_2'=bf_1'$. Mais, $a$ et $b$ sont copremiers. Donc, $b$ divise tous les coefficients de $f_2'$. Mais, $f_2'$ est primitif, alors $b\in\mathcal{U}(A)$. De m\^eme, $a\in\mathcal{U}(A)$ et $c_1^{-1}c_2=\frac{a}{b}\in\mathcal{U}(A)$.
+			\end{enumerate}
+		\end{subproof}
+	\end{lem}
+
+	\begin{rmq}
+		Si, au d\'epart, $f\in A[x]$, alors $f=cf'$ avec $c=\pgcd(\text{coefficients de }f)$ et $f'$ est primitif.
+	\end{rmq}
+
+	\begin{nota}
+		Dans la situation du lemme pr\'ec\'edent, on pose $c(f)\coloneq c$. Cette notation est un peu ``abusive'' et ambig\"ue, car $c$ n'est d\'efini qu'\`a associ\'e pr\`es.
+	\end{nota}
+
+	\begin{rmq}
+		Si $f=gh$ dans $\Bbbk[x]$, alors $c(f)=c(g)c(h)$.
+		\begin{align*}
+			f&= c(f)f'\\[2ex]
+			f&= gh\\
+			&= \left(c(g)g'\right)\left(c(h)h'\right)\\
+			&= c(g)c(h)g'h'
+		\end{align*}
+
+		Par le lemme pr\'ec\'edent, $c(g)c(h)$ est associ\'e \`a $c(f)$.
+	\end{rmq}
+
+	\begin{coro}
+		$f\in A[x]$ se d\'ecompose non trivialement dans $\Bbbk[x]$ si, et seulement si, il se d\'ecompose non trivialement dans $A[x]$.
+		\begin{proof}
+			\begin{itemize}
+				\item[$\Leftarrow$:] \checkmark
+				\item[$\Rightarrow$:] Soit $f\in A[x]$ et $f=f_1f_2$ avec $f_1,f_2\in\Bbbk[x]$. On a $f=c(f)f'$, avec $f'\in A[x]$ primitif.
+
+				Dans $\Bbbk[x]$, $f=f_1f_2$, $f_1=c(f_1)\underbrace{f_1'}_{\in A[x]}$ et $f_2=c(f_2)\underbrace{f_2'}_{\in A[x]}$.
+				\begin{align*}
+					f&= f_1f_2\\
+					&= c(f_1)f_1' c(f_2)f_2'\\
+					&= \underbrace{c(f_1)c(f_2)}_{\overset{?}{\in}A}\underbrace{f_1'f_2'}_{\in A[x]}
+				\end{align*}
+			\end{itemize}
+		\end{proof}
+	\end{coro}
+
+	\begin{coro}
+		$f$ est irr\'eductible dans $A[x]$ si, et seulement si, $f$ est irr\'eductible dans $\Bbbk[x]$.
+	\end{coro}
 \end{document}
