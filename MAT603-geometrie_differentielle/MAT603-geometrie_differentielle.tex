@@ -6,6 +6,7 @@
 \usepackage{titlesec}
 \usepackage{fancyhdr}
 \usepackage{hyperref}
+\usepackage{wasysym}
 \usepackage{tikz}
 \usetikzlibrary{calc, positioning, 3d, decorations.markings}
 
@@ -2382,14 +2383,10 @@
 				\end{split}
 			\end{align*}
 
-			\begin{multline*}
-				\frac{\partial}{\partial v}(1):\vec x_{uuv} = \left(\Gamma_{uu}^u\right)_v\vec x_u+\Gamma_{uu}^u\vec x_{uv} + \left(\Gamma_{uu}^v\right)\vec x_v+\Gamma_{uu}^u\vec x_{vv} + l_v\vec n+l\vec n_v + \left(\Gamma_{uu}^u\right)_v\vec x_u\\
-				+\Gamma_{uu}^u\left(\Gamma_{uv}^u\vec x_u + \Gamma_{uv}^v\vec x_v + m\vec n\right) + \left(\Gamma_{uu}^v\right)_v\vec x_v+\Gamma_{uu}^u\left(\Gamma_{vv}^u\vec x_u + \Gamma_{vv}^v\vec x_v + n\vec n\right) + l_v\vec n+l\left(-c\vec x_u-d\vec x_v\right)
-			\end{multline*} % todo fix
-			\begin{multline*}
-				\frac{\partial}{\partial u}(2):\vec x_{uvu} = \left(\Gamma_{uv}^u\right)_u\vec x_u+\Gamma_{uv}^u\left(\Gamma_{uu}^u\vec x_u+\Gamma_{uu}^v\vec x_v+l\vec n\right) + \left(\Gamma_{uv}^v\right)_u\vec x_v\\
-				+\Gamma_{uv}^v\left(\Gamma_{uv}^u\vec x_u+\Gamma_{uv}^v\vec x_v+m\vec n\right) + m_u\vec n-m\left(a\vec x_v+b\vec x_v\right)
-			\end{multline*}
+			\begin{align*}
+				\frac{\partial}{\partial v}(1):\vec x_{uuv}&= \cdots\\
+				\frac{\partial}{\partial u}(2):\vec x_{uvu}&= \cdots
+			\end{align*}
 			$\vec x_{uuv} = \vec x_{uvu}$ et $\vec x_u,\vec x_v,\vec n$ sont lin\'eairement ind\'ependants.
 
 			On a donc trois \'equations pour les coefficients de $\vec x_u,\vec x_v,\vec n$.
@@ -2446,32 +2443,6 @@
 
 		Tenir la cro\^ute avec une l\'eg\`ere courbure force la longueur \`a rester droite.
 	\end{exem}
-
-	\subsection{Projections cartographiques}
-	Si on veut dessiner une carte du monde, on doit projeter la surface d'une sph\`ere sur un plan. Comme ces deux surfaces ne sont pas localement isom\'etriques, il est impossible de faire une projection qui conserve tous les d\'etails.
-
-	La projection de Mercator, commun\'ement utilis\'ee, proj\`ete la sph\`ere sur un cylindre et le d\'eroule ensuite.
-
-	Une autre strat\'egie consiste \`a projeter la sph\`ere sur un c\^one.
-
-	\begin{exer}
-		Si $M$ est une sph\`ere de rayon $a>0$, alors $K=\frac{1}{a^2}$.
-		\begin{subproof}[En effet,]~
-
-			On a vu que $S_p=-\frac{1}{a}\iden_{T_pM}$.
-
-			Donc, $K = \det(S_p) = \begin{vmatrix}
-				-\sfrac{1}{a}&0\\0&-\sfrac{1}{a}
-			\end{vmatrix} = -\frac{1}{a^2}$.
-		\end{subproof}
-	\end{exer}
-
-	\begin{coro}[du Theorema Egregium]
-		Toute projection cartographique ne pr\'eserve pas les distances.
-		\begin{proof}
-			La courbure de Gauss de la sph\`ere est $K=-\frac{1}{a^2}=1$. La courbure de Gauss du plan est $K=0$. Donc la sph\`ere et le plan ne sont pas localement isom\'etriques.
-		\end{proof}
-	\end{coro}
 
 	\begin{lem}
 		Soit $\vec x$ une param\'etrisation t.q. $u\mapsto\vec x(u,v)$ et $v\mapsto\vec x(u,v)$ sont des lignes de courbure, de courbures principales $k_1(p)\neq k_2(p)$ $\forall p$. Alors, $(k_1)_v=\frac{E_v}{2E}(k_2-k_1)$ et $(k_2)_u=\frac{G_u}{2G}(k_1-k_2)$.
@@ -2573,27 +2544,235 @@
 		\end{proof}
 	\end{prop}
 
+	\begin{lem}[Lemme de Hilbert]
+		Soit $p\in M$ t.q. $k_1(p)>k_2(p)$ et $k_1$ a un maximum local \`a $p$ et $k_2$ a un minimum local \`a $p$. Alors, $K(p)\lte0$.
+		\begin{proof}
+			Soit $\vec x$ une param\'etrisation t.q. $u\mapsto\vec x(u,v)$ et $v\mapsto\vec x(u,v)$ sont des lignes de courbure de courbures normales $k_1$ et $k_2$.
+
+			Par le lemme pr\'ec\'edent, $0 = (k_1)_v(p) = \left. \frac{E_v}{2E}(k_2-k_1) \right|_p$. Alors, $E_v(p)=0$.
+
+			De m\^eme, $G_u(p)=0$.
+
+			On a donc $(k_1)_{vv}(p) = \frac{E_{vv}(p)}{2E}(k_2(p)-k_1(p)) \lte 0$. Alors, $E_{vv}(p)\gte0$.
+
+			De m\^eme, $G_{uu}(p)\gte0$.
+
+			Ainsi,
+			\begin{align*}
+				k&= -\frac{1}{2\sqrt{EG}}\left(\left( \frac{E_v}{\sqrt{EG}}\right)_v +\left( \frac{G_u}{\sqrt{EG}}\right)_u \right)\\
+				&= \left.-\frac{1}{2\sqrt{EG}} \left(\frac{E_{vv}}{\sqrt{EG}}+\frac{G_{uu}}{\sqrt{EG}}\right)\right|_p
+			\end{align*}
+		\end{proof}
+	\end{lem}
+
 	\begin{thm}[Th\'eor\`eme de Liebmann]
 		Soit $M$ une surface compacte t.q. $K\equiv\operatorname{const}$. Alors $K>0$ et $M$ est une sph\`ere de rayon $\frac{1}{\sqrt{K}}$.
-		\begin{lem}[Lemme de Hilbert]
-			Soit $p\in M$ t.q. $k_1(p)>k_2(p)$ et $k_1$ a un maximum local \`a $p$ et $k_2$ a un minimum local \`a $p$. Alors, $K(p)\lte0$.
-			\begin{subproof}
-				Soit $\vec x$ une param\'etrisation t.q. $u\mapsto\vec x(u,v)$ et $v\mapsto\vec x(u,v)$ sont des lignes de courbure de courbures normales $k_1$ et $k_2$.
 
-				Par le lemme pr\'ec\'edent, $0 = (k_1)_v(p) = \left. \frac{E_v}{2E}(k_2-k_1) \right|_p$. Alors, $E_v(p)=0$.
+		\begin{proof}
+			Puisque $M$ est compacte, $\exists p\in M$ t.q. $K(p)>0$. Comme $K$ est constante, $K>0$ en tout point.
 
-				De m\^eme, $G_u(p)=0$.
+			\'Ecrivons $K=k_1k_2$, o\`u $k_1\gte k_2$.
 
-				On a donc $(k_1)_{vv}(p) = \frac{E_{vv}(p)}{2E}(k_2(p)-k_1(p)) \lte 0$. Alors, $E_{vv}(p)\gte0$.
+			Si $k_1=k_2$ partout, alors $M$ est une sph\`ere. Ceci est le sujet de l'exercice 2.2.14\footnote{Shifrin, T. (2026). \textit{Differential Geometry: A First Course in Curves and Surfaces}. University of Georgia}.
 
-				De m\^eme, $G_{uu}(p)\gte0$.
+			Sinon, puisque $M$ est compacte, $k_1$ atteint un maximum \`a un point $p\in M$. Puisque $k_2=\frac{K}{k_1}$, $k_2$ atteint un minimum en ce m\^eme point et $k_1(p)>k_2(p)$. En effet, puisqu'il n'est pas vrai que $k_1=k_2$ partout, $\exists q\in M$ t.q. $k_1(q)>k_2(q)$. Alors, $k_1(p)\gte k_1(q)>k_2(q)\gte k_2(p)$, car $p$ est le point des extremums.
 
-				Ainsi,
-				\begin{align*}
-					k&= -\frac{1}{2\sqrt{EG}}\left(\left( \frac{E_v}{\sqrt{EG}}\right)_v +\left( \frac{G_u}{\sqrt{EG}}\right)_u \right)\\
-					&= \left.-\frac{1}{2\sqrt{EG}} \left(\frac{E_{vv}}{\sqrt{EG}}+\frac{G_{uu}}{\sqrt{EG}}\right)\right|_p
-				\end{align*}
-			\end{subproof}
-		\end{lem}
+			Par le lemme de Hilbert, $K\lte0$, qui est une contradiction. \lightning
+		\end{proof}
 	\end{thm}
+
+	\begin{dfn}
+		Une \emph{transformation rigide} est $\Psi : \RR^3\to\RR^3 : \vec x\mapsto A\vec x+\vec b$, o\`u $A$ est une matrice de rotation et $b\in\RR^3$.
+
+		$E_1,E_2\in\RR^3$ sont \emph{congruents} s'il existe une transformation rigide $\Psi$ t.q. $E_2=\Psi(E_1)$.
+
+		La congruence est une relation d'\'equivalence.
+	\end{dfn}
+
+	\begin{thm}[Th\'eor\`eme fondamental des courbes]~
+
+		\begin{itemize}
+			\item $\vec\alpha$ et $\vec\alpha^*$ sont congruents si, et seulement si, $\kappa=\kappa^*$ et $\tau=\tau^*$.
+			\item $\forall\kappa,\tau$ continues, $\exists\vec\alpha$ avec $\kappa$ et $\tau$ comme courbure et torsion.
+		\end{itemize}
+	\end{thm}
+
+	\begin{thm}[Th\'eor\`eme fondamental des surfaces]~
+
+		\begin{itemize}
+			\item $M$ et $M^*$ sont congruentes si, et seulement si, $\pff=\pff^*$ et $\dff=\pm\dff^*$.
+			\item Soient $E,F,G,l,m,n$ des fonctions satisfaisant les \'equations de Codazzi et de Gauss. Alors, $\exists$ une surface $M$ t.q. $\pff=\begin{bsmallmatrix}
+				E&F\\F&G
+			\end{bsmallmatrix}$ et $\dff=\begin{bsmallmatrix}
+				l&m\\m&n
+			\end{bsmallmatrix}$.
+		\end{itemize}
+	\end{thm}
+
+	\subsection{Projections cartographiques}
+	Si on veut dessiner une carte du monde, on doit projeter la surface d'une sph\`ere sur un plan. Comme ces deux surfaces ne sont pas localement isom\'etriques, il est impossible de faire une projection qui conserve tous les d\'etails.
+
+	La projection de Mercator, commun\'ement utilis\'ee, proj\`ete la sph\`ere sur un cylindre et le d\'eroule ensuite.
+
+	Une autre strat\'egie consiste \`a projeter la sph\`ere sur un c\^one.
+
+	\begin{exer}
+		Si $M$ est une sph\`ere de rayon $a>0$, alors $K=\frac{1}{a^2}$.
+		\begin{subproof}[En effet,]~
+
+			On a vu que $S_p=-\frac{1}{a}\iden_{T_pM}$.
+
+			Donc, $K = \det(S_p) = \begin{vmatrix}
+				-\sfrac{1}{a}&0\\0&-\sfrac{1}{a}
+			\end{vmatrix} = -\frac{1}{a^2}$.
+		\end{subproof}
+	\end{exer}
+
+	\begin{coro}[du Theorema Egregium]
+		Toute projection cartographique ne pr\'eserve pas les distances.
+		\begin{proof}
+			La courbure de Gauss de la sph\`ere est $K=-\frac{1}{a^2}=1$. La courbure de Gauss du plan est $K=0$. Donc la sph\`ere et le plan ne sont pas localement isom\'etriques.
+		\end{proof}
+	\end{coro}
+
+	\section{D\'eriv\'ee covariante, transport parall\`ele et g\'eod\'esiques}
+	\begin{dfn}
+		Un \emph{champ de vecteurs} est une application $\vec X:M\to\RR^3$ t.q.
+		\begin{enumerate}
+			\item $\vec X_p\in T_pM$, $\forall p\in M$;
+			\item $\forall$ param\'etrisation $\vec x$ de $M$, $\vec X\circ\vec x:U\subseteq\RR^2\to\RR^3$ est de classe $C^1$.
+		\end{enumerate}
+	\end{dfn}
+
+	\begin{rapp}
+		Soit $\vec v\in T_pM$. $D_{\vec v}\vec X(p)\coloneq\left. \frac{d}{dt}\right|_{t=0} \vec X(\vec\alpha(t))$, o\`u $\vec\alpha$ est une courbe t.q. $\vec\alpha(0)=p$ et $\vec\alpha'(0)=\vec v$.
+	\end{rapp}
+
+	\begin{rmq}
+		Cette d\'efinition pose un probl\`eme, car $D_{\vec v}\vec X(p)\notin T_pM$ en g\'en\'eral.
+	\end{rmq}
+
+	\begin{dfn}
+		La \emph{d\'eriv\'ee covariante} est $\nabla_{\vec v}\vec X\coloneq \left( D_{\vec v}\vec X\right)^{\parallel}$, la projection orthogonale de $D_{\vec v}\vec X$ sur $T_pM$. C'est-\`a-dire, $\nabla_{\vec v}\vec X=D_{\vec v}\vec X-\left(D_{\vec v}\vec X\cdot\vec n\right)\vec n$.
+	\end{dfn}
+
+	\begin{dfn}
+		Soit $\vec\alpha:I\to M$ une courbe. On dit que $\vec X$ est \emph{parall\`ele le long de $\vec\alpha$} si $\nabla_{\vec\alpha'(t)}\vec X=0$ $\forall t$. C'est-\`a-dire, $\frac{d}{dt}\vec X(\vec\alpha(t))\propto\vec n$ $\forall t$.
+	\end{dfn}
+
+	\begin{exem}
+		Soit $M=\Sigma$ la sph\`ere unitaire. Soit $\vec\alpha(t)=(\cos t,\sin t,0)$ ``l'\'equateur'' de $\Sigma$. Soit $\vec X(t)=\vec\alpha'(t)=(-\sin t,\cos t,0)$.
+		\begin{align*}
+			D_{\vec\alpha'(t)}\vec X&= \frac{d}{dt}(-\sin t,\cos t,0)\\
+			&= (-\cos t,-\sin t,0)\\
+			&= -\vec\alpha(t)\\
+			&= -\vec n(\vec\alpha(t))
+		\end{align*}
+		Alors, $\nabla_{\vec\alpha(t)}\vec X=0$.
+	\end{exem}
+
+	\begin{prop}
+		Soit $\vec x$ une param\'etrisation de $M$.
+		\begin{align*}
+			\begin{split}
+				\nabla_{\vec x_u}\vec x_u&= \left( D_{\vec x_u}\vec x_u \right)^{\parallel}\\
+				&= \left(\vec x_{uu}\right)^{\parallel}\\
+				&= \left(\Gamma_{uu}^u\vec x_u+\Gamma_{uu}^v\vec x_v+l\vec n\right)^{\parallel}\\
+				&= \Gamma_{uu}^u\vec x_u+\Gamma_{uu}^v\vec x_v
+			\end{split}
+			&
+			\begin{split}
+				\nabla_{\vec x_u}\vec x_v&= \Gamma_{uv}^u\vec x_u+\Gamma_{uv}^v\vec x_v
+			\end{split}
+			\\[2ex]
+			\begin{split}
+				\nabla_{\vec x_v}\vec x_u&= \cdots
+			\end{split}
+			&
+			\begin{split}
+				\nabla_{\vec x_v}\vec x_v&= \cdots
+			\end{split}
+		\end{align*}
+
+		Puisque les symboles de Christoffel sont intrins\`eques et $\vec x_u,\vec x_v$ est une base de $T_pM$, la d\'eriv\'ee covariante est une notion intrins\`eque.
+	\end{prop}
+
+	\begin{prop}
+		Soient $\vec\alpha:I\to M$ une courbe et $\vec X_0\in T_pM$, o\`u $p=\vec\alpha(0)$. Alors $\exists!$ champ de vecteurs $\vec X$ le long de $\vec\alpha$ t.q. $\vec X(0)=\vec X_0$ et $\nabla_{\vec\alpha'(t)}\vec X=0$ $\forall t$.
+		\begin{proof}
+			Soit $\vec x$ une param\'etrisation de $M$ avec $p\in\operatorname{Im}(\vec x)$. Alors, $\vec\alpha(t)=\vec x(u(t),v(t))$, pour des fonctions $u,v$. De plus, $\vec X(\vec\alpha(t))=a(t)\vec x_u+b(t)\vec x_v$, pour des fonctions $a,b$. \'Egalement, $\vec\alpha'(t)=u'(t)\vec x_u+v'(t)\vec x_v$.
+			\begin{align*}
+				\nabla_{\vec\alpha'(t)}\vec X=0&\Longleftrightarrow \left\lbrace \begin{array}{rcl}
+					a'+a(u'\Gamma_{uu}^u+v'\Gamma_{uv}^u) + b(u'\Gamma_{uv}^u+v'\Gamma_{vv}^u)&=&0\\
+					b'+a(u'+\Gamma_{uu}^v+\cdots)+\cdots&=&0
+				\end{array} \right.
+			\end{align*}
+
+			Ceci est un syst\`eme d'\'equations diff\'erentielles lin\'eaires d'ordre $1$ avec condition initiale $a(0)=a_0$ et $b(0)=b_0$, o\`u $\vec X_0=a_0\vec x_u+b_0\vec x_v$. Ainsi, il existe une unique solution.
+		\end{proof}
+	\end{prop}
+
+	\begin{dfn}
+		Soient $\vec\alpha:[a,b]:\to M$ une courbe, $p=\vec\alpha(a)$ et $q=\vec\alpha(b)$.
+
+		L'application $P_{\vec\alpha} : T_pM\to T_qM : \vec X_0\mapsto\vec X(q)$, o\`u $\vec X$ est la solution de $\vec X(p)=\vec X_0$ et $\nabla_{\vec\alpha'(t)}\vec X=0$, transporte le vecteur $\vec X_0$ de $p$ vers $q$ de mani\`ere parall\`ele.
+
+		$P_{\vec\alpha}$ est intrins\`eque.
+	\end{dfn}
+
+	\begin{exem}
+		Soit $M=\Sigma$ la sph`ere unitaire param\'etr\'ee par $\vec x(u,v)=(\sin u\cos v, \sin u\sin v, \cos u)$. Soit $\vec\alpha$ un parall\`ele, param\'etr\'e par $\vec\alpha(t)=\vec x(u_0,t)$, pour un $u_0\in]0,\pi[$ constant et $t\in[0,2pi]$. Posons $p=\vec\alpha(0)=\vec x(u_0,0)$. On peut donc d\'ecrire $\vec\alpha$ par $u(t)=u_0$ et $v(t)=t$.
+
+		Soit $\vec X_0=\vec x_v$, $a_0=0$, $b_0=1$.
+		\begin{align*}
+			\nabla_{\vec\alpha(t)}\vec X=0&\Longleftrightarrow \left\lbrace \begin{array}{rcl}
+				a'(t)&=&\sin u_0\cos u_0b(t)\\
+				b'(t)&=&-\cot u_0a(t)
+			\end{array} \right.
+		\end{align*}
+
+		\begin{align*}
+			a''(t)&= \sin u_0\cos u_0b'(t)\\
+			&= -\sin u_0\cos u_0\frac{\cos u_0}{\sin u_0}a(t)
+		\end{align*}
+
+		Alors, $a''(t)+\cos^2u_0a(t)=0$, avec $a(0)=0$.
+
+		\begin{align*}
+			b''(t)&= -\cot u_0a'(t)\\
+			&= -\frac{\cos u_0}{\sin u_0}\sin u_0\cos u_0b(t)\\
+			&= -\cos^2u_0b(t)
+		\end{align*}
+
+		Avec $b(0)=1$. Alors, $b(t)=\cos(t\cos u_0)$.
+
+		On obtient donc $a(t)=\sin u_0\sin(t\cos u_0)$.
+
+		Ainsi, $\vec X(t)=\sin u_0\sin(t\cos u_0)\vec x_u+\cos(t\cos u_0)\vec x_v$. On a aussi
+		\begin{align*}
+			\norme{\vec X(\vec\alpha(t))}&= \cdots\\
+			&= \sin^2u_0
+		\end{align*}
+
+		$\vec X(2\pi) = \sin u_0\cos(2\pi\cos u_0)\vec x_u+\cos(2\pi\cos u_0)\vec x_v$. La composante en $\vec x_v$ est pass\'ee de $1$ \`a $\cos(2\pi\cos u_0)$, mais le vecteur est de la m\^eme longueur.
+
+		Une application historique de ce processus est le pendule de Foucault.
+	\end{exem}
+
+	\begin{prop}
+		$P_{\vec\alpha}:T_pM\to T_qM$ pr\'eserve les angles et les longueurs. C'est-\`a-dire, $\pff_q(P_{\vec\alpha}(\vec u), P_{\vec\alpha}(\vec v))=\pff_p(\vec u, \vec v)$ $\forall\vec u,\vec v\in T_pM$.
+		\begin{proof}
+			Soit $f(t)=\pff(\vec X((\vec\alpha(t)), \vec Y(\vec\alpha(t)))$, o\`u $\vec X$ et $\vec Y$ sont les transports parall\`eles de $\vec u$ et $\vec v$.
+			\begin{align*}
+				f'(t)&= \frac{d}{dt}\left(\vec X(\vec\alpha(t)) \cdot \vec Y(\vec\alpha(t))\right)\\
+				&= D_{\vec\alpha'(t)}\vec X \cdot \vec Y + \vec X \cdot D_{\vec\alpha'(t)}\vec Y\\
+				&= \left( \nabla_{\vec\alpha'(t)}\vec X \right)\cdot\vec Y + \vec X \cdot \left( \nabla_{\vec\alpha'(t)}\vec Y \right)\\
+				&= 0
+			\end{align*}
+		\end{proof}
+	\end{prop}
+
+	\begin{dfn}
+		Une \emph{g\'eod\'esique} est une courbe $\vec\alpha:I\to M$ t.q. $\nabla_{\vec\alpha'(t)}\vec\alpha'(t)=0$. C'est-\`a-dire, le vecteur vitesse est constant du point de vue de la g\'eom\'etrie intrins\`eque.
+	\end{dfn}
 \end{document}

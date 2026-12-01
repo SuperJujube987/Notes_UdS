@@ -10,4 +10,5 @@
 \contentsline {section}{\numberline { 2.1}Notions de topologie}{17}{section.2.1}%
 \contentsline {section}{\numberline { 2.2}Aire des surfaces}{21}{section.2.2}%
 \contentsline {section}{\numberline { 2.3}\'Equations de Codazzi et Gauss. Th\'eor\`eme fondamental des surfaces}{32}{section.2.3}%
-\contentsline {subsection}{\numberline {}Projections cartographiques}{34}{subsection.2.3.1}%
+\contentsline {subsection}{\numberline {}Projections cartographiques}{36}{subsection.2.3.1}%
+\contentsline {section}{\numberline { 2.4}D\'eriv\'ee covariante, transport parall\`ele et g\'eod\'esiques}{36}{section.2.4}%
