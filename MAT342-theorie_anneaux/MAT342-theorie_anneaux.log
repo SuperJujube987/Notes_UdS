@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.5) (preloaded format=pdflatex 2026.9.15)  1 DEC 2026 10:13
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.5) (preloaded format=pdflatex 2026.9.15)  4 DEC 2026 10:19
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1248,7 +1248,7 @@ Chapitre 5.
 
 LaTeX Warning: `h' float specifier changed to `ht'.
 
-[42] [43] [44] [45] (MAT342-theorie_anneaux.aux)
+[42] [43] [44] [45] [46] (MAT342-theorie_anneaux.aux)
  ***********
 LaTeX2e <2026-06-01>
 L3 programming layer <2026-08-10>
@@ -1263,8 +1263,8 @@ Package rerunfilecheck Info: File `MAT342-theorie_anneaux.out' has not changed.
 (rerunfilecheck)             Checksum: 7847441D1AF9FAB546C9F73ABB47675F;2560.
  ) 
 Here is how much of TeX's memory you used:
- 29822 strings out of 467441
- 582320 string characters out of 5407591
+ 29826 strings out of 467441
+ 582354 string characters out of 5407591
  1019870 words of memory out of 5000000
  58317 multiletter control sequences out of 15000+600000
  650303 words of font info for 146 fonts, out of 8000000 for 9000
@@ -1309,9 +1309,9 @@ l/Programs/MiKTeX/fonts/type1/public/amsfonts/symbols/msbm7.pfb><C:/Users/jujub
 /AppData/Local/Programs/MiKTeX/fonts/type1/public/rsfs/rsfs10.pfb><C:/Users/juj
 ub/AppData/Local/Programs/MiKTeX/fonts/type1/public/rsfs/rsfs7.pfb><C:/Users/ju
 jub/AppData/Local/Programs/MiKTeX/fonts/type1/public/hoekwater/stmary10.pfb>
-Output written on MAT342-theorie_anneaux.pdf (47 pages, 617676 bytes).
+Output written on MAT342-theorie_anneaux.pdf (48 pages, 621790 bytes).
 PDF statistics:
- 800 PDF objects out of 1000 (max. 8388607)
- 322 named destinations out of 1000 (max. 500000)
+ 810 PDF objects out of 1000 (max. 8388607)
+ 326 named destinations out of 1000 (max. 500000)
  149 words of extra memory for PDF output out of 10000 (max. 10000000)
 

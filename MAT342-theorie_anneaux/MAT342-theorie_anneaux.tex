@@ -3764,22 +3764,76 @@
 
 	\begin{coro}
 		$f\in A[x]$ se d\'ecompose non trivialement dans $\Bbbk[x]$ si, et seulement si, il se d\'ecompose non trivialement dans $A[x]$.
-		\begin{proof}
+		\begin{proof}~
+
 			\begin{itemize}
 				\item[$\Leftarrow$:] \checkmark
-				\item[$\Rightarrow$:] Soit $f\in A[x]$ et $f=f_1f_2$ avec $f_1,f_2\in\Bbbk[x]$. On a $f=c(f)f'$, avec $f'\in A[x]$ primitif.
+				\item[$\Rightarrow$:] Soit $f\in A[x]$ et $f=f_1f_2$ avec $f_1,f_2\in\Bbbk[x]$. On a $f=c(f)f'$, avec $c(f)\in\Bbbk$ et $f'\in A[x]$ est primitif.
 
-				Dans $\Bbbk[x]$, $f=f_1f_2$, $f_1=c(f_1)\underbrace{f_1'}_{\in A[x]}$ et $f_2=c(f_2)\underbrace{f_2'}_{\in A[x]}$.
-				\begin{align*}
-					f&= f_1f_2\\
-					&= c(f_1)f_1' c(f_2)f_2'\\
-					&= \underbrace{c(f_1)c(f_2)}_{\overset{?}{\in}A}\underbrace{f_1'f_2'}_{\in A[x]}
-				\end{align*}
+				Dans $\Bbbk[x]$, $f=f_1f_2$, $f_1=c(f_1)f_1'$ et $f_2=c(f_2)f_2'$ avec $c(f_1),c(f_2)\in\Bbbk$ et $f_1',f_2'\in A[x]$ sont primitifs.
+
+				De plus, $f=c(f)f'=f_1f_2=c(f_1)c(f_2)f_1'f_2'$. Comme $f_1'$ et $f_2'$ sont primitifs, $f_1'f_2'$ est primitif. Donc, par l'unicit\'e, $f'=f_1'f_2'$.
 			\end{itemize}
+
+			La d\'emonstration dans le livre de r\'ef\'erence\footnote{Assem, I. et Leduc, P.-Y. (2009). \textit{Cours d'algèbre}. Presses Internationales Polytechnique.} est erron\'ee. Une correction serait n\'ecessaire, mais n\'ecessitera du temps.
 		\end{proof}
 	\end{coro}
 
 	\begin{coro}
 		$f$ est irr\'eductible dans $A[x]$ si, et seulement si, $f$ est irr\'eductible dans $\Bbbk[x]$.
 	\end{coro}
+
+	\begin{lem}
+		Les \'el\'ements irr\'eductibles de $A[x]$ sont de l'une des forme suivantes:
+		\begin{enumerate}[nosep]
+			\item un \'el\'ement premier de $A$;
+			\item un polyn\^ome primitif et irr\'eductible dans $\Bbbk[x]$.
+		\end{enumerate}
+		\begin{proof}
+			Soit $f\in A[x]$. On a $f=c(f)f'$, avec $c(f)\in A$ est le $\pgcd$ des coefficients de $f$ et $f'\in A[x]$ est primitif.
+
+			Si $f$ est irr\'eductible, $c(f)\in\mathcal{U}(A[x])$ ou $f'\in\mathcal{U}(A[x])$.
+			\begin{itemize}
+				\item Si $c(f)\in\mathcal{U}(a[x])$, comme $\mathcal{U}(A)=\mathcal{U}(A[x])$, on a $c(f)\in\mathcal{U}(A)$. Donc, $f\sim f'$, qui est primitif.
+				\item Si $f'\in\mathcal{U}(A[x])=\mathcal{U}(A)$, on a $f\sim c(f)\in A$, o\`u les \'el\'ements irr\'eductibles co\"incident avec les premiers.
+			\end{itemize}
+		\end{proof}
+	\end{lem}
+
+	\begin{rmq}
+		Justification que $\mathcal{U}(A)=\mathcal{U}(A[x])$:
+		\begin{itemize}
+			\item $\mathcal{U}(A)\subseteq\mathcal{U}(A[x])$: \checkmark
+			\item Si $f\in A[x]$ t.q. $\partial f\gte1$, $\forall g\in A[x]$, $\partial fg=\partial f+\partial g\gte1$. Alors, $fg\neq1$. D'o\`u $f$ n'est pas inversible.
+		\end{itemize}
+	\end{rmq}
+
+	\begin{rmq}
+		$f\in A[x]$ est primitif si, et seulement si, le $\pgcd$ de ses coefficients est $1$.
+
+		En particulier, $f=6$ et $g=5$ dans $\ZZ[x]$ ne sont pas primitifs.
+	\end{rmq}
+
+	\begin{thm}
+		Si $A$ est factoriel, alors $A[x]$ est factoriel.
+		\begin{proof}
+			Soit $f\in A[x]\subseteq\Bbbk[x]$. Or, $\Bbbk[x]$ est factoriel, d'o\`u une factorisation $f=f_1\cdots f_t$, avec les $f_i$ irr\'eductibles dans $\Bbbk[x]$.
+			\begin{align*}
+				f&= f_1\cdots f_t\\
+				\shortintertext{Chaque $f_i$ donne $f_i=c(f_i)f_i'$, avec $c(f_i)\in\Bbbk$ et $f_i'\in A[x]$ irr\'eductible.}
+				&= c(f_1)\cdots c(f_t) f_1'\cdots f_t'\\
+				\shortintertext{Comme $f\in A[x]$, le produit des $c(f_i)$ est dans $A$.}
+				&= c f_1'f_2'\cdots f_t'\\
+				\shortintertext{Comme $A$ est factoriel, on peut factoriser $c$.}
+				&= p_1\cdots p_r f_1'\cdots f_t'
+			\end{align*}
+			avec les $p_j$ premiers dans $A$ et les $f_i$ irr\'eductibles et primitifs.
+
+			Chaque d\'ecomposition effectu\'ee est unique \`a associ\'es pr\`es. Ainsi, la d\'ecomposition finale est unique \`a associ\'es pr\`es.
+		\end{proof}
+	\end{thm}
+
+	\begin{rmq}[Cons\'equence du th\'eor\`eme pr\'ec\'edent]
+		$\Bbbk[x,y] \cong (\Bbbk[x])[y]$. $\Bbbk[x]$ est factoriel, donc $\Bbbk[x,y]$ est factoriel. De m\^eme, $\Bbbk[x,y,z] \cong (\Bbbk[x,y])[z]$ est donc factoriel.
+	\end{rmq}
 \end{document}
