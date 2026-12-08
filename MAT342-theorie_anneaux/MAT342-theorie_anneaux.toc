@@ -16,3 +16,4 @@
 \contentsline {section}{\numberline { 5.2}Anneaux euclidiens}{39}{section.5.2}%
 \contentsline {section}{\numberline { 5.3}Anneaux principaux}{42}{section.5.3}%
 \contentsline {section}{\numberline { 5.4}Factorisation unique}{42}{section.5.4}%
+\contentsline {chapter}{\numberline {6}Applications arithm\'etiques}{47}{chapter.6}%

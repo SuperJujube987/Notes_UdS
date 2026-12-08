@@ -3834,6 +3834,171 @@
 	\end{thm}
 
 	\begin{rmq}[Cons\'equence du th\'eor\`eme pr\'ec\'edent]
-		$\Bbbk[x,y] \cong (\Bbbk[x])[y]$. $\Bbbk[x]$ est factoriel, donc $\Bbbk[x,y]$ est factoriel. De m\^eme, $\Bbbk[x,y,z] \cong (\Bbbk[x,y])[z]$ est donc factoriel.
+		$\Bbbk[x,y] \cong (\Bbbk[x])[y]$. $\Bbbk[x]$ est factoriel, donc $\Bbbk[x,y]$ est factoriel. De m\^eme, $\Bbbk[x,y,z] \cong (\Bbbk[x,y])[z]$ est donc factoriel \'egalement.
 	\end{rmq}
+
+	\chapter{Applications arithm\'etiques}
+	\begin{prop}
+		Soit $A$ un anneau commutatif. Soient $I,J$ deux id\'eaux de $A$ t.q. $I+J=A$. Alors, $\sfrac{A}{I\cap J} \cong \sfrac{A}{I}\times\sfrac{A}{J}$.
+		\begin{proof}
+			On veut un morphisme d'anneaux $f:A\to\sfrac{A}{I}\times\sfrac{A}{J}$ surjectif, de noyau $I\cap J$.
+
+			Posons $f:a\mapsto(a+I,a+J)$. V\'erifions que $f$ est un morphisme d'anneaux.
+			\begin{itemize}
+				\item \begin{align*}
+					f(ab)&= (ab+I,ab+J)\\
+					\shortintertext{par la multiplicit\'e de classes d'\'equivalence,}
+					&= ((a+I)(b+I), (a+J)(b+J))\\
+					\shortintertext{par la multiplicit\'e d'un produit cart\'esien,}
+					&= (a+I,a+J) (b+I,b+J)\\
+					&= f(a) f(b)
+				\end{align*}
+				\item \begin{align*}
+					f(\id_A)&= (1+I,1+J)\\
+					&= (\id_{\sfrac{A}{I}}, \id_{\sfrac{A}{J}})\\
+					&= \id_{\sfrac{A}{I}\times\sfrac{A}{J}}
+				\end{align*}
+				\item $f(a+b)=f(a)+f(b)$: \checkmark
+			\end{itemize}
+
+			V\'erifions que $f$ est surjectif. Soit $(x+I,y+J)\in\sfrac{A}{I}\times\sfrac{A}{J}$, avec $x,y\in A$. Alors, $\exists s\in I,t\in J$ t.q. $x-y=s+t$, d'o\`u $x-s=y+t$. Posons $z=x-s$.
+			\begin{align*}
+				\begin{split}
+					z+I&= x-s+I\\
+					&= x+I
+				\end{split}
+				&
+				\begin{split}
+					z+J&= y+t+J\\
+					&= y+J
+				\end{split}
+			\end{align*}
+			Ainsi, $f(z)=(x+I,y+J)$.
+
+			Calculons le noyau $\noyau(f)$.
+			\begin{align*}
+				x\in\noyau(f)&\Longleftrightarrow (x+I,x+J)=(I,J)\\
+				&\Longleftrightarrow x\in I, x\in J\\
+				&\Longleftrightarrow x\in I\cap J
+			\end{align*}
+
+			Par le premier th\'eor\`eme d'isomorphismes, on obtient le r\'esultat.
+
+			On a $\overline{f} : \sfrac{A}{I\cap J}\to\sfrac{A}{I}\times\sfrac{A}{J} : a+I\cap J\mapsto(a+I,a+J)$.
+		\end{proof}
+	\end{prop}
+
+	\begin{rmq}
+		On a toujours un morphisme $f:A\to\sfrac{A}{I}\times\sfrac{A}{J}$ qui induit $\sfrac{A}{I\cap J}\cong\im(f)$.
+
+		La condition $I+J=A$ revient, dans le cas des anneaux principaux, \`a la coprimalit\'e des g\'en\'erateurs.
+	\end{rmq}
+
+	\begin{coro}
+		Si $A$ est principal et $a,b$ sont copremiers. Alors, $\sfrac{A}{\langle ab\rangle}\cong\sfrac{A}{\langle a\rangle}\times\sfrac{A}{\langle b\rangle}$, donn\'e par $x+\langle ab\rangle\mapsto(x+\langle a\rangle, x+\langle b\rangle)$.
+	\end{coro}
+
+	\begin{exem}
+		\begin{enumerate}
+			\item $A=\ZZ$, $n_1,n_2$ copremiers donne $\ZZ_{n_1n_2}\cong\ZZ_{n_1}\times\ZZ_{n_2}$.
+
+			$\ZZ_2\times\ZZ_4\not\cong\ZZ_8$. En effet, $\caract{\ZZ_2\times\ZZ_4}=4$ et $\caract{\ZZ_8}=8$.
+			\item $n=n_1n_2\cdots n_t$, avec les $n_j$ copremiers. Alors, $\ZZ_n \cong \ZZ_{n_1} \times \ZZ_{n_2} \times \cdots \times \ZZ_{n_t}$.
+
+			$\ZZ_{42} \cong \ZZ_6 \times \ZZ_7 \cong \ZZ_2 \times \ZZ_3 \times \ZZ_7 \cong \ZZ_2 \times \ZZ_{21}$.
+		\end{enumerate}
+	\end{exem}
+
+	\begin{coro}[Th\'eor\`eme des restes chinois]
+		Si $n_1,n_2,\dots,n_t$ sont des entiers deux \`a deux copremiers et $n=\prod_{j=1}^{t}n_i$. Alors, $\forall a_t,\cdots,a_t\in\ZZ$, le syst\`eme
+		\[ \left\lbrace \begin{array}{rcll}
+			x&\equiv&a_1&\pmod{n_1}\\
+			x&\equiv&a_2&\pmod{n_2}\\
+			&\vdots\\
+			x&\equiv&a_t&\pmod{n_t}
+		\end{array} \right. \]
+		admet une unique solution enti\`ere dans $[0,n[$.
+	\end{coro}
+
+	\begin{rmq}
+		On a $\ZZ_n\overset{f}{\cong}\ZZ_{n_1} \times\cdots\times \ZZ_{n_t}$, qui donne $\overline{a}=(a_1+n_1\ZZ, a_2+n_2\ZZ, \dots, a_t+n_t\ZZ)\in\ZZ_{n_1} \times\cdots\times \ZZ_{n_t}$. Alors, $\exists!x\ZZ_n$ t.q. $f(x)=\overline{a}$, c'est-\`a-dire, $x+n\ZZ\mapsto(x+n_1\ZZ, \dots, x+n_t\ZZ)$.
+		\[ x+n_i\ZZ=a_i+n_i\ZZ \Longleftrightarrow x\equiv a_i\pmod{n_i} \]
+	\end{rmq}
+
+	\begin{exem}
+		\[ \left\lbrace \begin{array}{rcllp{1cm}c}
+			x&\equiv&1&\pmod{3}&&(1)\\
+			x&\equiv&2&\pmod{4}&&(2)\\
+			x&\equiv&3&\pmod{5}&&(3)
+		\end{array} \right. \]
+
+		$(1)\Rightarrow x=1+3y$, pour un $y\in\ZZ$.
+
+		$(2)\Rightarrow 1+3y\equiv2\pmod{4}$, donc $3y\equiv1\pmod{4}$. Alors, comme l'inverse de $3$ est $3$, $y\equiv3\pmod{4}$. Ainsi, $y=3+4z$, pour un $z\in\ZZ$. Donc, $x = 1+3y = 1+3(3+4z) = 10+12z$.
+
+		$(3)\Rightarrow 10+12z\equiv3\pmod{5}$, donc $2z\equiv3\pmod{5}$. Alors, comme l'inverse de $2$ est $3$, $z\equiv4\pmod{5}$. Ainsi, $z=4+5w$, pour un $w\in\ZZ$.
+
+		Ainsi, $x = 10+12z = 10+12(4+5w) = 58+60w$. La solution$\mod{(3\times4\times5)}$ est $x=58$.
+	\end{exem}
+
+	\begin{thm}[de Wilson]
+		Si $p$ est premier, $(p-1)!\equiv-1\pmod{p}$.
+		\begin{proof}~
+
+			\begin{itemize}
+				\item Pour $p=2$, $(2-1)!=1\equiv-1\pmod{2}$. \checkmark
+				\item Pour $p=3$, $(3-2)!=2\equiv-1\pmod{3}$. \checkmark
+				\item Supposons $p>3$. Dans $\ZZ_p$, on a $\overline{2}, \overline{3}, \dots, \overline{p-2}$ est un nombre pair d'\'el\'ements.
+
+				Aucun d'entre eux n'est son propre inverse. En effet, il faudrait $\overline{x}^2=1 \Longleftrightarrow (\overline{x}-1) (\overline{x}+1)=0 \Longrightarrow \overline{x}=\overline{1}$ ou $\overline{x}=\overline{p-1}$.
+
+				Dans le produit $\overline{2} \cdot \overline{3} \cdot \dotsc \cdot \overline{p-2}$, on a les paires form\'ees par un \'el\'ement et son inverse. Le produit est donc $\overline{1}$ dans $\ZZ_p$.
+
+				Alors, $(p-2)!\equiv1\pmod{p}$, donc $(p-1)(p-2)!\equiv(p-1)\pmod{p}$, ainsi $(p-1)!\equiv-1\pmod{p}$.
+			\end{itemize}
+		\end{proof}
+	\end{thm}
+
+	\begin{coro}
+		Si $p=4n+1$ premier. Alors, la congruence $x^2\equiv-1\pmod{p}$ admet une solution dans $\ZZ$.
+		\begin{proof}
+			$p-1=4n$ est un nombre pair. Alors, $\frac{p-1}{2}\in\ZZ$. Soit $x=1 \cdot 2 \cdot 3 \cdot \dotsc \cdot \frac{p-1}{2}$ un produit de $2n$ \'el\'ements.
+			\begin{align*}
+				x&= (-1) (-2) \cdots \left(\frac{1-p}{2}\right)\\
+				&\equiv (p-1) (p-2) \cdots \left(\frac{p+1}{2}\right) \pmod{p}\\
+				\shortintertext{donne}
+				x^2&= \left\lgroup 1 \cdot 2 \cdot 3 \cdot \dotsc \cdot \frac{p-1}{2} \right\rgroup \left\lgroup \left(\frac{p+1}{2}\right) \cdots (p-2) (p-1) \right\rgroup\\
+				\shortintertext{comme $\frac{p-1}{2}$ et $\frac{p+1}{2}$ sont cons\'ecutifs,}
+				&= (p-1)!\\
+				\shortintertext{par le th\'eor\`eme de Wilson,}
+				&\equiv-1\pmod{p}
+			\end{align*}
+		\end{proof}
+	\end{coro}
+
+	\begin{lem}
+		Si $p$ est premier dans $\ZZ$, $n\gte1$ t.q. $p\nmid n$. S'il existe $x,y\in\ZZ$ t.q. $np=x^2+y^2$, alors $\exists a,b\in\ZZ$ t.q. $p=a^2+b^2$.
+		\begin{proof}
+			Supposons que $np=x^2+y^2$ et voyons que $p$ n'est pas premier dans $\ZZ[i]$, o\`u les premiers et les irr\'eductibles co\"incident.
+			\begin{align*}
+				np&= x^2+y^2\\
+				&= (x+iy) (x-iy)
+			\end{align*}
+
+			Si $p\mid x+iy$, on a que $p\mid x$ et $p\mid y$, donc $p\mid x-iy$. Alors, $p\mid x+iy$ $\Longleftrightarrow$ $p\mid x-iy$. Ce qui donne $x^2\mid x^2+y^2$, d'o\`u $p^2\mid np$. Donc, $p\mid n$, qui est une contradiction.
+
+			Ainsi, $p$ n'est pas premier dans $\ZZ[i]$. Donc, $p$ n'est pas irr\'eductible dans $\ZZ[i]$. $p=(a+bi) (a'+b'i)$. Alors, $p^2 = p\overline{p} = (a+bi) (a-bi) (a'+b'i) (a'-b'i) = (a^2+b^2) (a'^2+b'^2)$. Donc, $a^2+b^2\in\{1,p,p^2\}$.
+
+			Si $a^2+b^2=1$, on a $a+bi\in\mathcal{U}(\ZZ[i])$. Si $a^2+b^2=p^2$, $a'+b'i\in\mathcal{U}(\ZZ[i])$. Ainsi, $a^2+b^2=p$.
+		\end{proof}
+	\end{lem}
+
+	\begin{thm}[de Girard]
+		Si $p\in\ZZ$ est premier et $p\equiv1\pmod{4}$, alors, $\exists a,b$ t.q. $p=a^2+b^2$.
+		\begin{proof}
+			Le corolaire du th\'eor\`eme de Wilson donne $\exists x\in\{1,2,\dots,p-1\}$ t.q. $x^2\equiv-1\pmod{p}$. Par ailleurs, $(p-x)^2 \equiv (-x)^2 \equiv x^2 \equiv -1 \pmod{p}$.
+
+			Un parmi $x$ et $p-x$ se trouve dans $\left\{ 1,2,\dots,\frac{p-1}{2} \right\}$. Supposons sans perte de g\'en\'eralit\'e que c'est $x$. Alors, $x^2+1=np$, pour un certain $n$. Donc, $np = x^2+1 \lte \left(\frac{p}{2}\right)^2+1 < p^2$. D'o\`u $n<p$ et donc $p\nmid n$. Par le lemme pr\'ec\'edent, on obtient le r\'esultat.
+		\end{proof}
+	\end{thm}
 \end{document}
